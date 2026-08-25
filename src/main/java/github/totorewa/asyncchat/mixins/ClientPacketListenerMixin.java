@@ -1,5 +1,6 @@
 package github.totorewa.asyncchat.mixins;
 
+import com.mojang.authlib.GameProfile;
 import github.totorewa.asyncchat.AsyncChatMod;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.chat.ChatListener;
@@ -15,9 +16,9 @@ public class ClientPacketListenerMixin {
             method = "handlePlayerChat",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/multiplayer/chat/ChatListener;handleChatMessage(Lnet/minecraft/network/chat/PlayerChatMessage;Lnet/minecraft/network/chat/ChatType$Bound;)V"
+                    target = "Lnet/minecraft/client/multiplayer/chat/ChatListener;handlePlayerChatMessage(Lnet/minecraft/network/chat/PlayerChatMessage;Lcom/mojang/authlib/GameProfile;Lnet/minecraft/network/chat/ChatType$Bound;)V"
             ))
-    private void dispatchMessage(ChatListener self, PlayerChatMessage playerChatMessage, ChatType.Bound bound) {
-        AsyncChatMod.getChatMessageDispatcher().handleMessage(self, playerChatMessage, bound);
+    private void dispatchMessage(ChatListener self, PlayerChatMessage playerChatMessage, GameProfile gameProfile, ChatType.Bound bound) {
+        AsyncChatMod.getChatMessageDispatcher().handleMessage(self, playerChatMessage, gameProfile, bound);
     }
 }
